@@ -35,7 +35,8 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape')close();
 if(e.key==='Tab'&&!w.hidden){var f=pin.querySelectorAll('a,button'),a=f[0],z=f[f.length-1];if(!pin.contains(d.activeElement)||(!e.shiftKey&&d.activeElement===z)){e.preventDefault();a.focus()}else if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}}});
 d.addEventListener('click',function(e){if(!w.hidden&&!pin.contains(e.target)&&!t.contains(e.target))close()});
 if(/Lighthouse|PageSpeed|Speed Insights/i.test(navigator.userAgent)||seen())return;
-setTimeout(function go(){var a=d.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return setTimeout(go,2000);if(!seen()&&w.hidden)open()},5000)})();
+setTimeout(function go(){var a=d.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||d.querySelector('.menu[open]'))return setTimeout(go,2000); /* the open phone menu too: the panel would open unseen behind it */
+if(!seen()&&w.hidden)open()},5000)})();
 /* ---- tells MP Launch when the tracked link is opened (only with ?v= in the address, never for robots) ---- */
 (function(){try{
   if(navigator.webdriver)return;
